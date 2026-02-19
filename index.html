@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85A4F">
+    <title>Dana Landgren | Women's Health, Fitness &amp; Lifestyle Trainer</title>
+    <meta name="description" content="Fitness with a SMILE! Join women's health, fitness and lifestyle trainer Dana Landgren to build an active healthy lifestyle.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <style>
+        :root {
+            --primary: #E85A4F;
+            --primary-dark: #C94A3F;
+            --secondary: #FFB347;
+            --accent: #77DD77;
+            --dark: #2D3436;
+            --light: #FEFEFE;
+            --gray: #636E72;
+            --gradient-1: linear-gradient(135deg, #E85A4F 0%, #FF6B6B 100%);
+            --gradient-2: linear-gradient(135deg, #FFB347 0%, #FFCC80 100%);
+            --gradient-3: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --gradient-hero: linear-gradient(135deg, #FFE5E5 0%, #FFF5E6 50%, #E8F5E9 100%);
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 8px 25px rgba(232, 90, 79, 0.35);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(232, 90, 79, 0.45);
+        }
+        
+        .btn-primary i {
+            transition: var(--transition);
+        }
+        
+        .btn-primary:hover i {
+            transform: translateX(5px);
+        }
+        
+        .btn-secondary {
+            background: var(--gradient-2);
+            color: var(--dark);
+            box-shadow: 0 8px 25px rgba(255, 179, 71, 0.35);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 179, 71, 0.45);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+            padding: 12px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 55px;
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled .logo img {
+            height: 45px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .nav-icons a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(232, 90, 79, 0.1);
+            color: var(--primary);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .nav-icons a:hover {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-4px) rotate(5deg);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .hero {
+            min-height: 100vh;
+            padding: 140px 0 80px;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(232, 90, 79, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(119, 221, 119, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 56px;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-text h1 span {
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-hover);
+            transform: rotate(-3deg);
+            transition: var(--transition);
+        }
+        
+        .hero-image:hover img {
+            transform: rotate(0deg);
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 4px solid var(--primary);
+            border-radius: 30px;
+            z-index: -1;
+        }
+        
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .floating-badge.badge-1 {
+            top: 20%;
+            left: -30px;
+            animation-delay: 0s;
+        }
+        
+        .floating-badge.badge-2 {
+            bottom: 15%;
+            right: -20px;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .badge-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        .badge-text {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 44px;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-label {
+            display: inline-block;
+            background: rgba(232, 90, 79, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        
+        .products-section {
+            background: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .product-image {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #FFF8F8;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-overlay .btn {
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-overlay .btn {
+            transform: translateY(0);
+        }
+        
+        .product-info {
+            padding: 24px;
+        }
+        
+        .product-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .product-info .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .vitamin-section {
+            background: linear-gradient(180deg, #F8F4FF 0%, #FFF5E6 100%);
+            position: relative;
+        }
+        
+        .vitamin-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+        
+        .vitamin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        
+        .vitamin-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+        
+        .vitamin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .vitamin-image {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+        
+        .vitamin-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .vitamin-card:hover .vitamin-image img {
+            transform: scale(1.08);
+        }
+        
+        .vitamin-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--gradient-3);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .vitamin-content {
+            padding: 28px;
+        }
+        
+        .vitamin-content h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+        
+        .vitamin-content > p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .vitamin-features {
+            list-style: none;
+        }
+        
+        .vitamin-features li {
+            padding: 10px 0;
+            padding-left: 32px;
+            position: relative;
+            color: var(--gray);
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .vitamin-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .vitamin-features li::before {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(119, 221, 119, 0.15);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .about-section {
+            background: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: -30px;
+            bottom: -30px;
+            background: var(--gradient-1);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .about-text h2 {
+            font-size: 44px;
+            margin-bottom: 24px;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .newsletter {
+            background: var(--gradient-1);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .newsletter::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+        
+        .newsletter-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter h2 {
+            font-size: 38px;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .newsletter p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+        
+        .newsletter-form input:focus {
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+        }
+        
+        .newsletter-form .btn {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .newsletter-form .btn:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-logo {
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo img {
+            height: 70px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient-1);
+            transform: translateY(-5px) rotate(8deg);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 380px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            padding: 100px 40px 40px;
+            transition: var(--transition);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+        }
+        
+        .mobile-menu li {
+            margin-bottom: 24px;
+        }
+        
+        .mobile-menu a {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                margin: 0 auto 32px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-image {
+                order: -1;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            
+            .floating-badge {
+                display: none;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .newsletter-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .newsletter-form {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu, .nav-icons {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 38px;
+            }
+            
+            .section-header h2 {
+                font-size: 32px;
+            }
+            
+            .about-text h2 {
+                font-size: 32px;
+            }
+            
+            .newsletter h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <img src="https://danalandgren.com/cdn/shop/t/4/assets/dana-logo.svg" alt="Dana Landgren">
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#vitamins">Vitamins</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="https://www.instagram.com/danalandgren/" target="_blank" aria-label="Instagram">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                    <a href="mailto:info@danalandgren.com" aria-label="Email">
+                        <i class="fa fa-envelope"></i>
+                    </a>
+                    <a href="/cart" aria-label="Cart">
+                        <i class="fa fa-shopping-cart"></i>
+                    </a>
+                </div>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fa fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-close" id="menuClose">
+            <i class="fa fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#vitamins">Vitamins</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://www.instagram.com/danalandgren/" target="_blank">Instagram</a></li>
+            <li><a href="mailto:info@danalandgren.com">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Transform Into Your <span>Youthful You</span></h1>
+                    <p>"One round is BETTER than none!" — Kickstart your health and fitness with my proven six-week program to a stronger, healthier YOU!</p>
+                    <div class="hero-buttons">
+                        <a href="https://danalandgren.com/products/youthful-you" class="btn btn-primary">
+                            Get Started <i class="fa fa-arrow-right"></i>
+                        </a>
+                        <a href="#programs" class="btn btn-secondary">
+                            View Programs
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://i.ibb.co.com/nMjW6FxB/Screenshot-2026-02-19-223237.png" alt="Youthful You Program">
+                    <div class="floating-badge badge-1">
+                        <div class="badge-icon"><i class="fa fa-heart"></i></div>
+                        <div class="badge-text">10+ Years Experience</div>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <div class="badge-icon" style="background: var(--gradient-2);"><i class="fa fa-smile-o"></i></div>
+                        <div class="badge-text">Fitness with a SMILE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section products-section" id="programs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Featured</span>
+                <h2>Our Programs</h2>
+                <p>Transform your body and mind with our curated fitness plans designed for real women</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://danalandgren.com/cdn/shop/products/Dana_Website_Product_Image_600x600px_youthfulyou_1024x1024.jpg?v=1618434332" alt="Youthful You Program">
+                        <span class="product-badge">Popular</span>
+                        <div class="product-overlay">
+                            <a href="https://danalandgren.com/products/youthful-you" class="btn btn-primary">
+                                View Details <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Youthful You Home Workout Program</h3>
+                        <span class="price">Tk 5,900.00</span>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://danalandgren.com/cdn/shop/products/Dana_Website_Product_Image_600x600px_pelvicfloorcore_1024x1024.jpg?v=1618434167" alt="Pelvic Floor and Core Program">
+                        <span class="product-badge">New</span>
+                        <div class="product-overlay">
+                            <a href="https://danalandgren.com/products/pelvic-floor-and-core-eguide" class="btn btn-primary">
+                                View Details <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pelvic Floor and Core Program</h3>
+                        <span class="price">Tk 3,000.00</span>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=600&fit=crop" alt="Coming Soon">
+                        <span class="product-badge">Coming Soon</span>
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-secondary">
+                                Coming Soon <i class="fa fa-clock-o"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>New Program</h3>
+                        <span class="price">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section vitamin-section" id="vitamins">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">New Arrivals</span>
+                <h2>Vitamin Range</h2>
+                <p>Premium supplements to support your wellness journey and fuel your body</p>
+            </div>
+            
+            <div class="vitamin-grid">
+                <div class="vitamin-card">
+                    <div class="vitamin-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdBbZSg4ghyiRs4Jltk_hYTYv21JFX_akZVQ&s" alt="Multivitamin Complete">
+                        <span class="vitamin-badge">Coming Soon</span>
+                    </div>
+                    <div class="vitamin-content">
+                        <h3>Multivitamin Complete</h3>
+                        <p>A comprehensive daily multivitamin designed specifically for active women. Supports energy levels, immune function, and overall wellbeing.</p>
+                        <ul class="vitamin-features">
+                            <li>Boosts energy & vitality</li>
+                            <li>Supports immune system</li>
+                            <li>Formulated for active women</li>
+                            <li>Essential daily nutrients</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vitamin-card">
+                    <div class="vitamin-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_6G-vir8-SzHOYY1ILx5_oSgclKmn5lRyZQ&s" alt="Omega-3 Fish Oil">
+                        <span class="vitamin-badge">Coming Soon</span>
+                    </div>
+                    <div class="vitamin-content">
+                        <h3>Omega-3 Fish Oil</h3>
+                        <p>High-quality omega-3 fatty acids for heart health, joint mobility, and brain function. Sustainably sourced in easy-to-swallow capsules.</p>
+                        <ul class="vitamin-features">
+                            <li>Supports heart health</li>
+                            <li>Promotes joint mobility</li>
+                            <li>Enhances brain function</li>
+                            <li>Sustainably sourced</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="vitamin-card">
+                    <div class="vitamin-image">
+                        <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&h=450&fit=crop" alt="Vitamin D3 + Calcium">
+                        <span class="vitamin-badge">Coming Soon</span>
+                    </div>
+                    <div class="vitamin-content">
+                        <h3>Vitamin D3 + Calcium</h3>
+                        <p>Essential bone health formula combining vitamin D3 and calcium. Supports strong bones and teeth while maintaining optimal vitamin D levels.</p>
+                        <ul class="vitamin-features">
+                            <li>Strengthens bones & teeth</li>
+                            <li>Enhances calcium absorption</li>
+                            <li>Boosts vitamin D levels</li>
+                            <li>Optimal daily dosage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://danalandgren.com/cdn/shop/t/4/assets/featured_zone_image.png" alt="About Dana Landgren">
+                </div>
+                <div class="about-text">
+                    <span class="section-label">About Me</span>
+                    <h2>Meet Dana Landgren</h2>
+                    <p>I am a qualified personal trainer with over 10 years of expertise in fitness. I specialise in educating women and fitness professionals about the benefits of low impact exercise and pelvic floor health.</p>
+                    <p>I love helping women meet their goals, and I believe a flexible program is key to success. My approach is about adding exercise and positive lifestyle habits to your existing routine.</p>
+                    <p>My <strong>"One round is BETTER than none"</strong> motto keeps you accountable when you have little time, energy or motivation — boosting your happy endorphins and setting you up for the day!</p>
+                    <a href="#programs" class="btn btn-primary">
+                        Start Your Journey <i class="fa fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Subscribe for a SMILE</h2>
+                    <p>Be the first to hear about exciting news, new programs, and exclusive subscriber discounts!</p>
+                </div>
+                <form class="newsletter-form" action="https://danalandgren.us17.list-manage.com/subscribe/post" method="POST">
+                    <input type="hidden" name="u" value="4ed1bd9f52f04ae675cef9506">
+                    <input type="hidden" name="id" value="123b0bde33">
+                    <input type="text" placeholder="Your first name" name="FNAME" autocorrect="off">
+                    <input type="email" placeholder="Your email address" name="EMAIL" required>
+                    <button type="submit" class="btn">Join Now!</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://danalandgren.com/cdn/shop/files/badge.svg?v=9011792248909572116" alt="Dana Landgren">
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/danalandgren/" target="_blank" aria-label="Instagram">
+                        <i class="fa fa-instagram"></i>
+                    </a>
+                    <a href="mailto:info@danalandgren.com" aria-label="Email">
+                        <i class="fa fa-envelope"></i>
+                    </a>
+                </div>
+                <div class="footer-links">
+                    <a href="/pages/legals">Privacy & Terms</a>
+                    <a href="#top">Back to Top</a>
+                </div>
+                <p class="copyright">&copy; 2026 Dana Landgren. All rights reserved. Fitness with a SMILE!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuClose = document.getElementById('menuClose');
+        
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.product-card, .vitamin-card, .section-header').forEach(el => {
+            observer.observe(el);
+        });
+        
+        const vitaminProducts = [
+            {
+                name: "Multivitamin Complete",
+                price: "Tk 2,500.00",
+                description: "A comprehensive daily multivitamin designed specifically for active women.",
+                features: ["Boosts energy", "Immune support", "Active women formula"],
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&h=450&fit=crop",
+                comingSoon: true
+            },
+            {
+                name: "Omega-3 Fish Oil",
+                price: "Tk 1,800.00",
+                description: "High-quality omega-3 for heart, joints, and brain health.",
+                features: ["Heart health", "Joint mobility", "Brain function"],
+                image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&h=450&fit=crop",
+                comingSoon: true
+            },
+            {
+                name: "Vitamin D3 + Calcium",
+                price: "Tk 1,200.00",
+                description: "Essential bone health formula for strong bones and teeth.",
+                features: ["Bone strength", "Calcium absorption", "Vitamin D boost"],
+                image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&h=450&fit=crop",
+                comingSoon: true
+            }
+        ];
+    </script>
+</body>
+</html>
